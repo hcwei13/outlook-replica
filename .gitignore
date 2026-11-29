@@ -1,0 +1,20 @@
+# Keep credentials, browser recordings, synthetic run state and build dependencies out of commits.
+.env
+.env.*
+*.pem
+*.key
+*.har
+*.har.*
+*.saz
+*.pcap*
+*.sqlite*
+*.db
+*.db-*
+*.sock
+*.jsonl
+*.log
+node_modules/
+runs/
+world/
+state/
+coverage/

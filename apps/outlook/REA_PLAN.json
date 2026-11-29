@@ -1,0 +1,145 @@
+{
+  "scope": "Public normative projection; private acquisition records, captures and artifact paths excluded. No online actions are authorized by this file.",
+  "product": "Microsoft 365 work/school Outlook with Exchange Online",
+  "business_reference": "Microsoft Graph v1.0",
+  "separate_surfaces": [
+    "Graph v1.0",
+    "Outlook Web service.svc RPC",
+    "local MCP/Host"
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Which exact request/response and final agent-visible schemas must match?",
+      "operation_ids": [
+        "mail.list",
+        "mail.folder_list",
+        "mail.get",
+        "mail.create_draft",
+        "mail.update",
+        "mail.send_draft",
+        "mail.send",
+        "mail.delete",
+        "mail.reply",
+        "mail.move"
+      ],
+      "evidence_needed": [
+        "pinned_official_sources",
+        "fixed_adapter_bytes_and_tools_list",
+        "final_OfficeTown_schema_profile",
+        "authorized_raw_HTTP_observations"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "How do projection, pagination, search, ordering and permission profiles affect reads?",
+      "operation_ids": [
+        "mail.list",
+        "mail.folder_list",
+        "mail.get"
+      ],
+      "evidence_needed": [
+        "query_and_permission_sources",
+        "two_prewrite_reads_per_collection",
+        "item_reads",
+        "independent_query_and_permission_probes"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Which draft fields and transitions are accepted, rejected or dependent on other fields?",
+      "operation_ids": [
+        "mail.create_draft",
+        "mail.update",
+        "mail.get"
+      ],
+      "evidence_needed": [
+        "nested_type_and_update_sources",
+        "two_varied_scratch_objects_per_write_type",
+        "per_write_item_and_list_readbacks",
+        "independent_negative_and_concurrency_probes"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "What distinguishes send acceptance, sent-copy creation and recipient delivery?",
+      "operation_ids": [
+        "mail.send_draft",
+        "mail.send",
+        "mail.reply"
+      ],
+      "evidence_needed": [
+        "202_empty_body",
+        "bounded_sender_state_readbacks",
+        "authorized_recipient_readbacks",
+        "reply_and_saveToSentItems_variants",
+        "timeout_and_duplicate_risk_evidence"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "What happens to IDs, folders, visibility and recoverability after move or delete?",
+      "operation_ids": [
+        "mail.move",
+        "mail.delete",
+        "mail.get",
+        "mail.folder_list"
+      ],
+      "evidence_needed": [
+        "default_and_immutable_ID_profiles",
+        "old_and_new_location_readbacks",
+        "unrelated_entity_checks",
+        "retention_policy_binding",
+        "independent_cross_Principal_negative_probes"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Can qualified behavior integrate without weakening OfficeTown identity, effects or recovery?",
+      "operation_ids": [
+        "mail.list",
+        "mail.folder_list",
+        "mail.get",
+        "mail.create_draft",
+        "mail.update",
+        "mail.send_draft",
+        "mail.send",
+        "mail.delete",
+        "mail.reply",
+        "mail.move",
+        "mailbox_settings.get",
+        "mailbox_settings.update"
+      ],
+      "evidence_needed": [
+        "bounded_source_orientation",
+        "source_level_schema_codec_checks",
+        "Host_Principal_Task_ACL_mapping",
+        "independent_episode_state",
+        "lease_snapshot_CAS_effect_and_recovery_checks",
+        "no_control_plane_leakage"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Which bounded mailboxSettings storage, permission and recovery behavior is implemented locally, and which live Graph semantics remain unknown?",
+      "operation_ids": [
+        "mailbox_settings.get",
+        "mailbox_settings.update"
+      ],
+      "evidence_needed": [
+        "pinned_D021_contract_and_sources",
+        "independent_D022_PINs_and_local_tests",
+        "authorized_independent_settings_reference_probes"
+      ]
+    }
+  ],
+  "checks": [
+    "explicit authorization and synthetic accounts only",
+    "capture collection and entity before writing",
+    "separate independent probe captures after restoring the same starting state",
+    "verify post-write readback and negative paths",
+    "separate native acceptance, delivery and actor read",
+    "fail closed on unmodeled behavior or insufficient evidence"
+  ],
+  "recorded_equivalence": false
+}

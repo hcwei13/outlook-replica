@@ -1,0 +1,418 @@
+{
+  "scope": "Public projection of the historical 17-operation Graph reference contract; not the native/Host tool count. Listed behavior is not a real-tenant qualification.",
+  "api_version": "v1.0",
+  "permission_scope": "delegated_work_or_school_account_own_mailbox",
+  "fidelity_qualified_operation_count": 0,
+  "operations": [
+    {
+      "id": "mail.list",
+      "adapter_tool_name": "outlook_mail_list",
+      "method": "GET",
+      "path": "/me/messages",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "message_collection"
+      },
+      "least_delegated_permission": "Mail.ReadBasic",
+      "documented_rules": [
+        "default_page_size_10",
+        "top_range_1_to_1000",
+        "reuse_entire_nextLink_without_skip_rewrite",
+        "filter_orderby_constraints",
+        "message_search_max_1000_results_sorted_by_sent_time_direction_unresolved",
+        "unqualified_search_uses_from_subject_body",
+        "ReadBasic_excludes_body_preview_attachments_extended_properties"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/user-list-messages.md",
+        "api-reference/v1.0/includes/permissions/user-list-messages-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P01",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.folder_list",
+      "adapter_tool_name": "outlook_mail_folder_list",
+      "method": "GET",
+      "path": "/me/mailFolders/{folder_id}/messages",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "message_collection"
+      },
+      "least_delegated_permission": "Mail.ReadBasic",
+      "documented_rules": [
+        "folder_scoped_message_collection",
+        "odata_query_parameters"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/mailfolder-list-messages.md",
+        "api-reference/v1.0/includes/permissions/mailfolder-list-messages-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P01",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.get",
+      "adapter_tool_name": "outlook_mail_get",
+      "method": "GET",
+      "path": "/me/messages/{message_id}",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "message_json_or_mime_for_value_variant"
+      },
+      "least_delegated_permission": "Mail.ReadBasic",
+      "documented_rules": [
+        "json_body_default_html",
+        "prefer_body_content_type_text_or_html",
+        "Preference-Applied_confirmation",
+        "value_variant_is_mime_not_json",
+        "IDs_case_sensitive",
+        "ImmutableId_requires_per_request_Prefer_opt_in"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-get.md"
+      ],
+      "required_probe_groups": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.create_draft",
+      "adapter_tool_name": "outlook_mail_create_draft",
+      "method": "POST",
+      "path": "/me/messages",
+      "request_body": "message_json_or_base64_mime",
+      "documented_success": {
+        "http_status": 201,
+        "body_kind": "message_json"
+      },
+      "least_delegated_permission": "Mail.ReadWrite",
+      "documented_rules": [
+        "default_destination_Drafts",
+        "create_is_not_send",
+        "malformed_mime_400",
+        "nested_resource_shapes_not_complete_write_validation_schema",
+        "ReadWrite_does_not_grant_Send"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/user-post-messages.md"
+      ],
+      "required_probe_groups": [
+        "P02",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.update",
+      "adapter_tool_name": "outlook_mail_update",
+      "method": "PATCH",
+      "path": "/me/messages/{message_id}",
+      "request_body": "partial_message_json",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "message_json"
+      },
+      "least_delegated_permission": "Mail.ReadWrite",
+      "documented_rules": [
+        "omitted_fields_retained_or_dependently_recalculated",
+        "draft_only_field_restrictions",
+        "from_sender_must_match_actual_mailbox",
+        "flag_dueDateTime_requires_startDateTime_else_documented_400",
+        "flag_dates_are_dateTimeTimeZone_objects_not_UTC_timestamp_strings"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-update.md"
+      ],
+      "required_probe_groups": [
+        "P02",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.send_draft",
+      "adapter_tool_name": "outlook_mail_send_draft",
+      "method": "POST",
+      "path": "/me/messages/{message_id}/send",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 202,
+        "body_kind": "empty",
+        "delivery_proven": false
+      },
+      "least_delegated_permission": "Mail.Send",
+      "documented_rules": [
+        "send_existing_draft",
+        "save_in_Sent_Items",
+        "accepted_not_delivery_confirmation",
+        "immutable_draft_ID_can_locate_sent_copy_not_guaranteed_immediately",
+        "Send_does_not_grant_readback_permissions"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-send.md",
+        "api-reference/v1.0/includes/permissions/message-send-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P03",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.send",
+      "adapter_tool_name": "outlook_mail_send",
+      "method": "POST",
+      "path": "/me/sendMail",
+      "request_body": "json_with_required_message_or_base64_mime",
+      "documented_success": {
+        "http_status": 202,
+        "body_kind": "empty",
+        "delivery_proven": false
+      },
+      "least_delegated_permission": "Mail.Send",
+      "documented_rules": [
+        "json_saveToSentItems_defaults_true",
+        "mime_content_type_text_plain",
+        "accepted_not_delivery_confirmation"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/user-sendmail.md",
+        "api-reference/v1.0/includes/permissions/user-sendmail-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P03",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.delete",
+      "adapter_tool_name": "outlook_mail_delete",
+      "method": "DELETE",
+      "path": "/me/messages/{message_id}",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 204,
+        "body_kind": "empty"
+      },
+      "least_delegated_permission": "Mail.ReadWrite",
+      "documented_rules": [
+        "no_response_body",
+        "recoverableitemsdeletions_retention_policy_restriction"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-delete.md",
+        "api-reference/v1.0/includes/permissions/message-delete-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.reply",
+      "adapter_tool_name": "outlook_mail_reply",
+      "method": "POST",
+      "path": "/me/messages/{message_id}/reply",
+      "request_body": "json_comment_or_message_body_or_base64_mime",
+      "documented_success": {
+        "http_status": 202,
+        "body_kind": "empty",
+        "delivery_proven": false
+      },
+      "least_delegated_permission": "Mail.Send",
+      "documented_rules": [
+        "comment_and_message_body_together_400",
+        "empty_comment_allowed",
+        "json_replyTo_precedes_from",
+        "save_in_Sent_Items",
+        "timezone_preference_not_applied_to_mime",
+        "accepted_not_delivery_confirmation"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-reply.md",
+        "api-reference/v1.0/includes/permissions/message-reply-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P03",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mail.move",
+      "adapter_tool_name": "outlook_mail_move",
+      "method": "POST",
+      "path": "/me/messages/{message_id}/move",
+      "request_body": "json_with_required_destinationId_string",
+      "documented_success": {
+        "http_status": 201,
+        "body_kind": "message_json"
+      },
+      "least_delegated_permission": "Mail.ReadWrite",
+      "documented_rules": [
+        "destination_id_or_well_known_folder_name",
+        "within_same_mailbox",
+        "create_destination_copy_remove_original",
+        "do_not_assume_default_ID_stability",
+        "ImmutableId_per_request_opt_in_preserves_ID_on_same_mailbox_folder_move"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-move.md",
+        "api-reference/v1.0/includes/permissions/message-move-permissions.md"
+      ],
+      "required_probe_groups": [
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "mailbox_settings.get",
+      "adapter_tool_name": "outlook_mailbox_settings_get",
+      "method": "GET",
+      "path": "/me/mailboxSettings",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "mailboxSettings"
+      },
+      "least_delegated_permission": "MailboxSettings.Read"
+    },
+    {
+      "id": "mailbox_settings.update",
+      "adapter_tool_name": "outlook_mailbox_settings_update",
+      "method": "PATCH",
+      "path": "/me/mailboxSettings",
+      "request_body": "raw_application_json_nonempty_subset_of_seven_writable_fields",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "mailboxSettings_supplied_properties"
+      },
+      "least_delegated_permission": "MailboxSettings.ReadWrite"
+    },
+    {
+      "id": "mail.attachment_add",
+      "adapter_tool_name": "outlook_mail_attachment_add",
+      "method": "POST",
+      "path": "/me/messages/{message_id}/attachments",
+      "request_body": "raw_application_json_fileAttachment",
+      "documented_success": {
+        "http_status": 201,
+        "body_kind": "attachment_json"
+      },
+      "least_delegated_permission": "Mail.ReadWrite",
+      "documented_rules": [
+        "direct_add_under_3_MB_documented_units_and_full_boundary_unresolved",
+        "fileAttachment_type_name_base64_contentBytes_required",
+        "contentLocation_unsupported",
+        "inline_only_does_not_set_message_hasAttachments",
+        "created_attachment_response"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-post-attachments.md",
+        "api-reference/v1.0/includes/permissions/message-post-attachments-permissions.md",
+        "api-reference/v1.0/resources/fileattachment.md",
+        "api-reference/v1.0/resources/message.md"
+      ]
+    },
+    {
+      "id": "mail.attachment_list",
+      "adapter_tool_name": "outlook_mail_attachment_list",
+      "method": "GET",
+      "path": "/me/messages/{message_id}/attachments",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "attachment_collection_json"
+      },
+      "least_delegated_permission": "Mail.Read",
+      "documented_rules": [
+        "no_request_body",
+        "attachment_collection_response"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/message-list-attachments.md",
+        "api-reference/v1.0/resources/fileattachment.md",
+        "api-reference/v1.0/resources/message.md"
+      ]
+    },
+    {
+      "id": "mail.attachment_get",
+      "adapter_tool_name": "outlook_mail_attachment_get",
+      "method": "GET",
+      "path": "/me/messages/{message_id}/attachments/{attachment_id}",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "attachment_json"
+      },
+      "least_delegated_permission": "Mail.Read",
+      "documented_rules": [
+        "no_request_body",
+        "attachment_property_response"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/attachment-get.md",
+        "api-reference/v1.0/resources/fileattachment.md"
+      ]
+    },
+    {
+      "id": "mail.attachment_delete",
+      "adapter_tool_name": "outlook_mail_attachment_delete",
+      "method": "DELETE",
+      "path": "/me/messages/{message_id}/attachments/{attachment_id}",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 204,
+        "body_kind": "empty"
+      },
+      "least_delegated_permission": "Mail.ReadWrite",
+      "documented_rules": [
+        "no_request_body",
+        "no_response_body"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/attachment-delete.md",
+        "api-reference/v1.0/resources/message.md"
+      ]
+    },
+    {
+      "id": "mail.attachment_raw",
+      "adapter_tool_name": "outlook_mail_attachment_raw",
+      "method": "GET",
+      "path": "/me/messages/{message_id}/attachments/{attachment_id}/$value",
+      "request_body": "absent",
+      "documented_success": {
+        "http_status": 200,
+        "body_kind": "raw_attachment_content_not_universal_decoded_file_bytes"
+      },
+      "least_delegated_permission": "Mail.Read",
+      "documented_rules": [
+        "file_and_item_raw_shapes_differ",
+        "some_file_output_may_be_MIME_encoded",
+        "referenceAttachment_raw_is_documented_405_not_implemented_by_this_slice"
+      ],
+      "sources": [
+        "api-reference/v1.0/api/attachment-get.md"
+      ]
+    }
+  ]
+}

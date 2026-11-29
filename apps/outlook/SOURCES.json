@@ -1,0 +1,191 @@
+[
+  {
+    "repository": "https://github.com/microsoftgraph/microsoft-graph-docs-contrib",
+    "commit": "a69303123e9701eecbf56568d152ece936a97f1e",
+    "recorded_on": "2026-10-30",
+    "references": [
+      {
+        "upstream_path": "LICENSE",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/LICENSE",
+        "sha256": "7183ef9749eb9b75e710a81a4c812a9405cc184f087500581a973e5929ac3f5e"
+      },
+      {
+        "upstream_path": "LICENSE-CODE",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/LICENSE-CODE",
+        "sha256": "91f7258203fd43ba6d6f7f72b644eaedee9e3430f035c053beb6f34052f045e2"
+      },
+      {
+        "upstream_path": "concepts/errors.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/concepts/errors.md",
+        "sha256": "96c754c1354854888eb536e11d31be3d305d2ad45f6fb9f32d566df9b451ffa8"
+      },
+      {
+        "upstream_path": "concepts/outlook-mail-concept-overview.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/concepts/outlook-mail-concept-overview.md",
+        "sha256": "eed038a2a61bb607f1573c84d6595cccf38d84db9cc1b7d174bdcbf1ed83fed4"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/user-list-messages.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/user-list-messages.md",
+        "sha256": "36fb1ce9a5b3f2947a447efaf1a317e94d843c85743c298c31b9ef553088597b"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/mailfolder-list-messages.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/mailfolder-list-messages.md",
+        "sha256": "ec8444af5ad6c3b58bf239ab578613d8858262614bec1e4f30f40593fdf500d8"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/message-get.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/message-get.md",
+        "sha256": "7a43ee0d7254fc357388a46c9a2a11f132a45af4c9b5f6689870e8762dc7264b"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/user-post-messages.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/user-post-messages.md",
+        "sha256": "57e3f010244cc02b88d9fb376193af25cdc57534e2f37efdde5597d629e677d1"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/message-update.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/message-update.md",
+        "sha256": "ff6968d4798f73273ed4bbc13c42a913edd369b5d641aa7b9753702672001c6c"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/message-send.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/message-send.md",
+        "sha256": "007c2f5e86527bc5a9446d8528983326fdabfade28c45d41c641efe40cf67a5e"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/user-sendmail.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/user-sendmail.md",
+        "sha256": "23e2253bebce96085ebfcea40c36bbd31789aa80d260c6849418cb72374f472d"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/message-delete.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/message-delete.md",
+        "sha256": "deb558483f38e400e271522c20269349947015618dfcf90006c4a76ae8d1b0ae"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/message-reply.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/message-reply.md",
+        "sha256": "deb1c10b0ae9b412fa6bc5c3e3fd588667cbb223f6f4747ad5a8f4901b50bca8"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/api/message-move.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/api/message-move.md",
+        "sha256": "e910ee6aa7c797acd9b37e0c433d24c44ca3c97a0231cbcd843e2bbf8987153f"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/resources/message.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/resources/message.md",
+        "sha256": "3cecadc5715bfeda34cb66cca18777fc86b372a48d595de9ce825ce7065d36c6"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/resources/mailfolder.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/resources/mailfolder.md",
+        "sha256": "e4f8b65b1a91ced86cc83d0b8014c32b9f8b51ee6a974915ca34d3f2bf1c3171"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/resources/event.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/resources/event.md",
+        "sha256": "49c6e16531bbf1ecd102a84c6e04d12dd7c5041d169fbe079600211796be07cd"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/resources/contact.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/resources/contact.md",
+        "sha256": "1f4f1c0987d2ef7b082eb5c980a61225f1f0986ffc3920e288e84016d23431e6"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/user-list-messages-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/user-list-messages-permissions.md",
+        "sha256": "b069d9c2b5c9461ea25938b0b493ff15f8dfca59ba63572b42b19a6a9d5706fd"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/mailfolder-list-messages-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/mailfolder-list-messages-permissions.md",
+        "sha256": "b069d9c2b5c9461ea25938b0b493ff15f8dfca59ba63572b42b19a6a9d5706fd"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/message-send-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/message-send-permissions.md",
+        "sha256": "67488864734e10bb282f72b60d9b618d3b4621e801f39cbfe985c8ea26cc9725"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/user-sendmail-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/user-sendmail-permissions.md",
+        "sha256": "67488864734e10bb282f72b60d9b618d3b4621e801f39cbfe985c8ea26cc9725"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/message-delete-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/message-delete-permissions.md",
+        "sha256": "7d012360d7fc117786ec99d4286015ff6cb99e969cac7293293b1aebfe7c537d"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/message-reply-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/message-reply-permissions.md",
+        "sha256": "67488864734e10bb282f72b60d9b618d3b4621e801f39cbfe985c8ea26cc9725"
+      },
+      {
+        "upstream_path": "api-reference/v1.0/includes/permissions/message-move-permissions.md",
+        "source_url": "https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/a69303123e9701eecbf56568d152ece936a97f1e/api-reference/v1.0/includes/permissions/message-move-permissions.md",
+        "sha256": "7d012360d7fc117786ec99d4286015ff6cb99e969cac7293293b1aebfe7c537d"
+      },
+      {
+        "upstream_path": null,
+        "source_url": "https://api.github.com/repos/microsoftgraph/microsoft-graph-docs-contrib/git/commits/a69303123e9701eecbf56568d152ece936a97f1e",
+        "sha256": "662cefc372b7596a658cc09344fd4d4d21263c3578af5f316aa06ba4c9968158"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/microsoftgraph/microsoft-graph-docs-contrib",
+    "commit": "a69303123e9701eecbf56568d152ece936a97f1e",
+    "recorded_on": "2026-10-30",
+    "references": [
+      {
+        "id": "D01",
+        "upstream_path": "api-reference/v1.0/resources/itembody.md",
+        "sha256": "d273b95d5fc15cd04169fce0df50ac2cf0a8e7fb2fca52c5de10fde5fbc88e45"
+      },
+      {
+        "id": "D02",
+        "upstream_path": "api-reference/v1.0/resources/recipient.md",
+        "sha256": "82e81783787c1aa121ada2deac50ce0d6774d937fc48ea629cbdea45eee4a83e"
+      },
+      {
+        "id": "D03",
+        "upstream_path": "api-reference/v1.0/resources/emailaddress.md",
+        "sha256": "997c299b69aab40d0a1e40e8d71cfabf7bcde232abe821b1f70db78ef57e8ecd"
+      },
+      {
+        "id": "D04",
+        "upstream_path": "api-reference/v1.0/resources/followupflag.md",
+        "sha256": "143f81807739f6232f61e301749ddd6346addf5605e2fd7a157b427876660619"
+      },
+      {
+        "id": "D05",
+        "upstream_path": "api-reference/v1.0/resources/datetimetimezone.md",
+        "sha256": "72324ad59b1b653f1a54f166141f44a36e0d56eafadc4d7c8f992bbd3f881513"
+      },
+      {
+        "id": "D06",
+        "upstream_path": "api-reference/v1.0/resources/internetmessageheader.md",
+        "sha256": "961b6da46c9ceab5240ad6dff896bc44c8f25679e3cfd44bac4fb6ff6af362ca"
+      },
+      {
+        "id": "D07",
+        "upstream_path": "concepts/outlook-immutable-id.md",
+        "sha256": "32cf37c00e1ca280091700269360547d7744cc42e356a69661e3847bb1252ece"
+      },
+      {
+        "id": "D08",
+        "upstream_path": "concepts/search-query-parameter.md",
+        "sha256": "e82d6da02890d3a0f6e36564eaea3bd4c65803024b76105986de1717a253464e"
+      },
+      {
+        "id": "D09",
+        "upstream_path": "concepts/permissions-reference.md",
+        "sha256": "4c86b08715ab23cccfd542d057019f7e9df9d57aed8afa38e2c88cc5c3f70447"
+      }
+    ]
+  }
+]
