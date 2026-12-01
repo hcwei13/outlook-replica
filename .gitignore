@@ -18,3 +18,5 @@ runs/
 world/
 state/
 coverage/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,155 @@
+{
+  "schema": "rea-app-replica.comparison-manifest/v1",
+  "status": "UNBOUND",
+  "authority": {
+    "executionAuthorized": false,
+    "taskAdmission": false,
+    "productAcceptance": false
+  },
+  "provenance": {
+    "productId": "<product-id>",
+    "appSpecRef": "<path/to/APP_SPEC.md>",
+    "reaPackage": "rea-agents@6.8.0",
+    "kind": "project-owned-planning-not-official-rea-tool-schema"
+  },
+  "training": {
+    "capturePlanRef": "<capture-manifest.json>",
+    "recordingRef": null,
+    "evidenceIds": [],
+    "generationInputSha256": null,
+    "generationInputFrozenAt": null,
+    "generatedArtifactRef": null
+  },
+  "independentProbes": {
+    "authoringPlanRef": null,
+    "authoredAfterGenerationInputFreeze": true,
+    "realAppCallsRequired": true,
+    "differentCallsAndTextsFromTraining": true,
+    "independentOfGeneratedImplementation": true,
+    "recordingRef": null,
+    "evidenceIds": [],
+    "feedbackUse": "NONE_YET"
+  },
+  "variants": [
+    {
+      "kind": "real-app",
+      "label": "Real commercial app reference (not bound)",
+      "artifactOrAccountBinding": null,
+      "surfaceBinding": null,
+      "sharedAdapter": null,
+      "comparableConfirmed": false
+    },
+    {
+      "kind": "rea-generated",
+      "label": "REA-generated environment from real capture (not generated)",
+      "artifactOrAccountBinding": null,
+      "surfaceBinding": null,
+      "sharedAdapter": null,
+      "comparableConfirmed": false
+    },
+    {
+      "kind": "explicit-hand-authored-local",
+      "label": "Explicit source-supplemented local replica (not REA-generated)",
+      "artifactOrAccountBinding": null,
+      "surfaceBinding": null,
+      "sharedAdapter": null,
+      "comparableConfirmed": false
+    },
+    {
+      "kind": "benchmark-mock",
+      "label": "Third-party benchmark mock (optional, not bound)",
+      "artifactOrAccountBinding": null,
+      "surfaceBinding": null,
+      "sharedAdapter": null,
+      "comparableConfirmed": false
+    }
+  ],
+  "comparability": {
+    "sameInitialStateRequired": true,
+    "sameResetRequired": true,
+    "initialStateBindings": [],
+    "resetPlanRef": null,
+    "permissionsPlanRef": null,
+    "timePlanRef": null,
+    "concurrencyPlanRef": null,
+    "sideEffectObservationPlanRef": null,
+    "unmatchedConditionsResult": "INCONCLUSIVE"
+  },
+  "comparisonScope": {
+    "surface": "<rest-api-vN | web-ui-browser>",
+    "proposedOperations": ["<op_1>", "<op_2>"],
+    "actualComparableOperationDenominator": 0,
+    "dimensions": [
+      "response-structure-status-errors",
+      "state-changes-relationships",
+      "side-effects",
+      "time-concurrency",
+      "permissions"
+    ],
+    "reportOperationNamesAndSurface": true
+  },
+  "normalizations": [],
+  "obligations": [
+    {
+      "key": "response-contract",
+      "dimension": "response-structure-status-errors",
+      "classification": "UNKNOWN",
+      "reason": "No independently captured real response/status/error observations.",
+      "probePlanRef": null,
+      "observationRef": null
+    },
+    {
+      "key": "state-contract",
+      "dimension": "state-changes-relationships",
+      "classification": "UNKNOWN",
+      "reason": "Initial state, reset equivalence, parent/list membership and ID transitions unbound.",
+      "probePlanRef": null,
+      "observationRef": null
+    },
+    {
+      "key": "effect-contract",
+      "dimension": "side-effects",
+      "classification": "UNKNOWN",
+      "reason": "No permission-bounded side-effect observations.",
+      "probePlanRef": null,
+      "observationRef": null
+    },
+    {
+      "key": "temporal-contract",
+      "dimension": "time-concurrency",
+      "classification": "UNKNOWN",
+      "reason": "Clock, propagation delay and concurrency conditions unbound.",
+      "probePlanRef": null,
+      "observationRef": null
+    },
+    {
+      "key": "permission-contract",
+      "dimension": "permissions",
+      "classification": "UNKNOWN",
+      "reason": "No real account, permission scope or denial observations.",
+      "probePlanRef": null,
+      "observationRef": null
+    }
+  ],
+  "executionBoundary": {
+    "reaEnvironmentCompareIsOfflineOnly": true,
+    "liveDriverBinding": null,
+    "resetDriverBinding": null,
+    "generatedRuntimeBinding": null,
+    "uvExportBoundary": "UNRESOLVED"
+  },
+  "failurePolicy": {
+    "preserveFirstFailures": true,
+    "feedbackRevalidationIsFresh": false,
+    "neverNormalizeBusinessSortPermissionErrorOrEffectDifferences": true,
+    "arbitraryJsonIsReaEvidence": false
+  },
+  "results": [],
+  "qualification": {
+    "testsExecuted": 0,
+    "completeOperations": 0,
+    "referenceCapturedOperations": 0,
+    "fidelityQualifiedOperations": 0,
+    "taskAdmission": false
+  }
+}

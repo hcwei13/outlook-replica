@@ -1,0 +1,63 @@
+{
+  "schema_version": "rea-app-replica.component-pin/v1",
+  "component_id": "app-replica.<app>-<layer>",
+  "version": "0.1.0",
+  "decision": "D001",
+  "app_spec_id": "<app>-<surface>/v0.1-draft",
+  "qualification": "synthetic_partial_unqualified",
+  "source_supplement_kind": "explicit_hand_authored_source_supplement_not_rea_auto_reconstructed",
+  "sources_base": "directory_containing_this_file",
+  "sources": [
+    {
+      "path": "contract.mjs",
+      "sha256": "<64-hex-sha256>"
+    },
+    {
+      "path": "core.mjs",
+      "sha256": "<64-hex-sha256>"
+    }
+  ],
+  "source_digest": {
+    "algorithm": "sha256",
+    "recipe": "UTF-8 JSON.stringify(sources), no trailing newline; ordered sources array; each entry has path then sha256. PIN.json, tests and README are excluded to prevent circular hashes.",
+    "sha256": "<64-hex-sha256>"
+  },
+  "dependencies": [
+    {
+      "pin_path": "../adapter/PIN.json",
+      "source_digest_sha256": "<dependency-source-digest-not-circular-pin-hash>"
+    }
+  ],
+  "catalog": {
+    "producer": "contract.mjs#listTools()",
+    "serialization": "UTF-8 JSON.stringify(listTools()), no trailing newline",
+    "sha256": "<64-hex-sha256>",
+    "tool_count": 0
+  },
+  "pre_pin_validation": {
+    "paths_base": "git_root",
+    "runtime": "<node v22.23.1 | python 3.13.11>",
+    "frozen_regression_tests_passed": 0,
+    "new_successor_tests_passed": 0,
+    "total_tests_passed": 0,
+    "tests_failed": 0,
+    "test_record": "<runs/.../TEST-001/RESULT.json>",
+    "readme_examples_passed_separately": 0,
+    "readme_record": "<runs/.../README-001/RESULT.json>"
+  },
+  "reviews_completed": [
+    "audit-context-building",
+    "code-review",
+    "independent-code-simplifier",
+    "differential-review"
+  ],
+  "not_implemented": [
+    "real_http_transport",
+    "live_oauth_and_cloud_acl",
+    "gui"
+  ],
+  "reference_capture_count": 0,
+  "fidelity_qualified_operation_count": 0,
+  "rea_evidence_ids": [],
+  "task_admission": false
+}

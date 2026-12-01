@@ -1,0 +1,235 @@
+{
+  "schema": "rea-app-replica.capture-manifest/v1",
+  "status": "UNBOUND",
+  "authority": {
+    "executionAuthorized": false,
+    "taskAdmission": false,
+    "approvalRecord": null
+  },
+  "provenance": {
+    "productId": "<product-id>",
+    "appSpecRef": "<path/to/APP_SPEC.md>",
+    "appSpecSha256": null,
+    "reaPackage": "rea-agents@6.8.0",
+    "kind": "project-owned-planning-not-official-rea-tool-schema"
+  },
+  "surface": {
+    "kind": "<rest-api-vN | web-ui-browser>",
+    "origin": null,
+    "carrier": "UNBOUND",
+    "collectorBinding": null,
+    "sameOriginBrowserRequestsOnly": true,
+    "mixSurfaceRecordings": false
+  },
+  "account": {
+    "tenantBinding": null,
+    "accountBinding": null,
+    "disposableOrSeededConfirmed": false,
+    "credentialEnvNames": []
+  },
+  "scope": {
+    "plannedActions": [
+      "collection_read",
+      "item_read",
+      "create_entity",
+      "edit_entity",
+      "delete_entity"
+    ],
+    "approvedActions": [],
+    "permissions": [],
+    "syntheticNamespace": null,
+    "forbidExternalEffects": true,
+    "cleanupTargets": [],
+    "resetPlan": null,
+    "retentionPlan": null,
+    "redactionPlan": null,
+    "approvedTimeWindow": null
+  },
+  "preReads": [
+    {
+      "order": 1,
+      "key": "baseline-primary-collection-1",
+      "kind": "collection",
+      "view": "<primary-collection>",
+      "targetId": null,
+      "expectedStatuses": null,
+      "timeoutMs": 15000
+    },
+    {
+      "order": 2,
+      "key": "baseline-primary-collection-2",
+      "kind": "collection",
+      "view": "<primary-collection>",
+      "targetId": null,
+      "expectedStatuses": null,
+      "timeoutMs": 15000
+    },
+    {
+      "order": 3,
+      "key": "baseline-primary-item-1",
+      "kind": "item",
+      "view": "<primary-collection>",
+      "targetId": null,
+      "expectedStatuses": null,
+      "timeoutMs": 15000
+    }
+  ],
+  "scratchObjects": [
+    { "ordinal": 1, "targetId": null, "returnedByStep": null },
+    { "ordinal": 2, "targetId": null, "returnedByStep": null }
+  ],
+  "mutationTrials": [
+    {
+      "order": 1,
+      "key": "create-scratch-1",
+      "scratchOrdinal": 1,
+      "operation": "create_entity",
+      "targetId": null,
+      "text": "Synthetic trial one: blue notebook",
+      "preWriteObjectReadRequired": false,
+      "expectedStatuses": null,
+      "timeoutMs": 15000,
+      "readback": {
+        "objectByActualReturnedId": true,
+        "objectExpectedStatuses": null,
+        "affectedViews": ["<primary-collection>"],
+        "collectionExpectedStatuses": null,
+        "timeoutMsPerStep": 15000
+      }
+    },
+    {
+      "order": 2,
+      "key": "create-scratch-2",
+      "scratchOrdinal": 2,
+      "operation": "create_entity",
+      "targetId": null,
+      "text": "Synthetic trial two: green calendar",
+      "preWriteObjectReadRequired": false,
+      "expectedStatuses": null,
+      "timeoutMs": 15000,
+      "readback": {
+        "objectByActualReturnedId": true,
+        "objectExpectedStatuses": null,
+        "affectedViews": ["<primary-collection>"],
+        "collectionExpectedStatuses": null,
+        "timeoutMsPerStep": 15000
+      }
+    },
+    {
+      "order": 3,
+      "key": "edit-scratch-1",
+      "scratchOrdinal": 1,
+      "operation": "edit_entity",
+      "targetId": null,
+      "text": "Synthetic revision one: blue notebook revised",
+      "preWriteObjectReadRequired": true,
+      "expectedStatuses": null,
+      "timeoutMs": 15000,
+      "readback": {
+        "objectByActualReturnedId": true,
+        "objectExpectedStatuses": null,
+        "affectedViews": ["<primary-collection>"],
+        "collectionExpectedStatuses": null,
+        "timeoutMsPerStep": 15000
+      }
+    },
+    {
+      "order": 4,
+      "key": "edit-scratch-2",
+      "scratchOrdinal": 2,
+      "operation": "edit_entity",
+      "targetId": null,
+      "text": "Synthetic revision two: green calendar amended",
+      "preWriteObjectReadRequired": true,
+      "expectedStatuses": null,
+      "timeoutMs": 15000,
+      "readback": {
+        "objectByActualReturnedId": true,
+        "objectExpectedStatuses": null,
+        "affectedViews": ["<primary-collection>"],
+        "collectionExpectedStatuses": null,
+        "timeoutMsPerStep": 15000
+      }
+    },
+    {
+      "order": 5,
+      "key": "delete-scratch-1",
+      "scratchOrdinal": 1,
+      "operation": "delete_entity",
+      "targetId": null,
+      "text": null,
+      "preWriteObjectReadRequired": true,
+      "expectedStatuses": null,
+      "timeoutMs": 15000,
+      "readback": {
+        "objectByActualReturnedId": true,
+        "objectExpectedStatuses": null,
+        "affectedViews": ["<primary-collection>", "<trash-or-archive-if-soft-delete>"],
+        "collectionExpectedStatuses": null,
+        "timeoutMsPerStep": 15000
+      }
+    },
+    {
+      "order": 6,
+      "key": "delete-scratch-2",
+      "scratchOrdinal": 2,
+      "operation": "delete_entity",
+      "targetId": null,
+      "text": null,
+      "preWriteObjectReadRequired": true,
+      "expectedStatuses": null,
+      "timeoutMs": 15000,
+      "readback": {
+        "objectByActualReturnedId": true,
+        "objectExpectedStatuses": null,
+        "affectedViews": ["<primary-collection>", "<trash-or-archive-if-soft-delete>"],
+        "collectionExpectedStatuses": null,
+        "timeoutMsPerStep": 15000
+      }
+    }
+  ],
+  "stepPolicy": {
+    "eachNeededCollectionReadTwiceBeforeAnyWrite": true,
+    "oneItemReadPerCollectionBeforeWrites": true,
+    "twoDifferentScratchObjectsAndTextsPerMutation": true,
+    "minimumCreateToFirstEditDelayMs": 1100,
+    "writeThenObjectThenEveryAffectedListBeforeNextWrite": true,
+    "checkEveryNormalizedStepCompleted": true,
+    "retainRequestResponseBodyAvailabilityAndTiming": true,
+    "browserRequestPathsAreFixedNoResponseSubstitution": true,
+    "browserServerAssignedIdsUseUiOrWithhold": true,
+    "redirectsAllowed": false
+  },
+  "retryPolicy": {
+    "additionalRetries": {
+      "no-state-target": 2,
+      "no-observation": 2,
+      "unconfirmed": 2,
+      "incomplete-entities": 2,
+      "unexplained-change": 1,
+      "no-call": 1
+    },
+    "stopAndWithhold": ["side-effect", "contradicted", "body-unusable"],
+    "unlistedReason": "stop-and-review",
+    "newScratchNamesPerRetry": true,
+    "mergeSessionsIntoOneTrainingRecording": false
+  },
+  "artifacts": {
+    "rawRecordingRef": null,
+    "sanitizedSummaryRef": null,
+    "provenanceRef": null,
+    "independentValidationRef": null,
+    "rawCleanupReceiptRef": null,
+    "evidenceIds": [],
+    "coverageRef": null,
+    "dryRunRef": null,
+    "newExportRoot": null,
+    "uvExportBoundary": "UNRESOLVED"
+  },
+  "qualification": {
+    "newImplementedOperations": 0,
+    "referenceCapturedOperations": 0,
+    "fidelityQualifiedOperations": 0,
+    "productAcceptance": false
+  }
+}
